@@ -16,6 +16,27 @@
         android:theme="@style/Theme.StickIt_App"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".Editsticker"
+            android:exported="false" />
+        <activity
+            android:name=".Addsticker"
+            android:exported="false" />
+        <activity
+            android:name=".Ordersmanagemment"
+            android:exported="false" />
+        <activity
+            android:name=".StickerManagemment"
+            android:exported="false" />
+        <activity
+            android:name=".Item_Admin"
+            android:exported="false" />
+        <activity
+            android:name=".Orders"
+            android:exported="false" />
+        <activity
+            android:name=".Homeadmin"
+            android:exported="false" />
+        <activity
             android:name=".item_history"
             android:exported="false" />
         <activity

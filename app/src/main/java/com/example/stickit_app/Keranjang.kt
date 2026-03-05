@@ -37,7 +37,6 @@ class Keranjang : AppCompatActivity() {
         }
 
         // FUNGSI CHECKOUT
-        // Di dalam btnCheckout.setOnClickListener (di file Keranjang.kt)
         btnCheckout.setOnClickListener {
             if (selectedItems.isEmpty()) {
                 Toast.makeText(this, "Pilih item yang mau dibeli!", Toast.LENGTH_SHORT).show()
@@ -58,17 +57,16 @@ class Keranjang : AppCompatActivity() {
         containerItems.removeAllViews()
         val sharedPref = getSharedPreferences("CartData", MODE_PRIVATE)
         val count = sharedPref.getInt("ITEM_COUNT", 0)
-        var grandTotal = 0.0
 
         for (i in 1..count) {
             val name = sharedPref.getString("ITEM_NAME_$i", null) ?: continue
-            val priceStr = sharedPref.getString("ITEM_PRICE_$i", "0")?.replace("$", "") ?: "0"
+            val priceStr = sharedPref.getString("ITEM_PRICE_$i", "0")?.replace("$", "")?.replace("Rp", "")?.trim() ?: "0"
             val imageRes = sharedPref.getInt("ITEM_IMAGE_$i", 0)
 
             val itemView = LayoutInflater.from(this).inflate(R.layout.item_cart, containerItems, false)
             val cbSelect = itemView.findViewById<CheckBox>(R.id.cbSelect)
             itemView.findViewById<TextView>(R.id.tvItemName).text = name
-            itemView.findViewById<TextView>(R.id.tvItemPrice).text = "$$priceStr"
+            itemView.findViewById<TextView>(R.id.tvItemPrice).text = "Rp $priceStr"
             itemView.findViewById<ImageView>(R.id.ivItemImage).setImageResource(imageRes)
 
             cbSelect.setOnCheckedChangeListener { _, isChecked ->
@@ -84,10 +82,10 @@ class Keranjang : AppCompatActivity() {
         val sharedPref = getSharedPreferences("CartData", MODE_PRIVATE)
         var total = 0.0
         selectedItems.forEach { index ->
-            val price = sharedPref.getString("ITEM_PRICE_$index", "0")?.replace("$", "")?.toDoubleOrNull() ?: 0.0
+            val price = sharedPref.getString("ITEM_PRICE_$index", "0")?.replace("$", "")?.replace("Rp", "")?.trim()?.toDoubleOrNull() ?: 0.0
             total += price
         }
-        tvTotal.text = "$${String.format("%.2f", total)}"
+        tvTotal.text = "Rp ${String.format("%.0f", total)}"
     }
 
     private fun getSelectedNames(): String {
@@ -99,10 +97,10 @@ class Keranjang : AppCompatActivity() {
         val sharedPref = getSharedPreferences("CartData", MODE_PRIVATE)
         val editor = sharedPref.edit()
 
-        // Sederhananya kita reset yang terpilih (Dalam aplikasi nyata ini lebih kompleks)
         selectedItems.forEach { index ->
             editor.remove("ITEM_NAME_$index")
             editor.remove("ITEM_PRICE_$index")
+            editor.remove("ITEM_IMAGE_$index")
         }
         editor.apply()
         Toast.makeText(this, "Item dihapus!", Toast.LENGTH_SHORT).show()

@@ -2,19 +2,27 @@ package com.example.stickit_app
 
 import com.google.gson.annotations.SerializedName
 
-data class RegisterRequest(val name: String, val email: String, val password: String)
-data class RegisterResponse(val status: String, val message: String)
+// Login Models
+data class LoginRequest(
+    @SerializedName("name") val name: String, // Harus 'name' agar sinkron dengan login.php
+    @SerializedName("password") val password: String
+)
 
-data class LoginRequest(val email: String, val password: String)
 data class LoginResponse(
     @SerializedName("status") val status: String,
     @SerializedName("message") val message: String,
-    @SerializedName("data") val data: UserData?
+    @SerializedName("user_id") val userId: Int?, // Menangkap 'user_id' dari PHP
+    @SerializedName("token") val token: String?
 )
 
-data class UserData(
-    @SerializedName("id") val id: Int,
+// Register Models
+data class RegisterRequest(
     @SerializedName("name") val name: String,
     @SerializedName("email") val email: String,
-    @SerializedName("role") val role: String // <--- INI BIAR 'role' GAK MERAH LAGI
+    @SerializedName("password") val password: String
+)
+
+data class RegisterResponse(
+    @SerializedName("status") val status: String,
+    @SerializedName("message") val message: String
 )

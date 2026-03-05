@@ -52,31 +52,36 @@ class MainActivity : AppCompatActivity() {
 
     // ... (Bagian import di atas biarin aja)
 
-    private fun processLogin(email: String, pass: String) {
-        val request = LoginRequest(email, pass)
+    private fun processLogin(userNameInput: String, passInput: String) {
+        // Buat object request sesuai UserModel lo yang baru
+        val loginData = LoginRequest(userNameInput, passInput)
 
-        ApiConfig.getApiService().login(request).enqueue(object : Callback<LoginResponse> {
+        // Panggil apiService.login() -- Retrofit otomatis bakal pakai POST
+        ApiConfig.getApiService().login(loginData).enqueue(object : Callback<LoginResponse> {
             override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
+                // Jika berhasil tembus (Log 200 di VS Code)
                 if (response.isSuccessful) {
-                    val body = response.body()
-                    if (body?.status == "success") {
-                        // Kalau di PHP lo belum ada 'role', ganti baris ini:
-                        // val role = body.data?.role ?: "user"
-
-                        Toast.makeText(this@MainActivity, "Login Berhasil!", Toast.LENGTH_SHORT).show()
+                    val hasil = response.body()
+                    if (hasil?.status == "success") {
+                        Toast.makeText(this@MainActivity, "Berhasil!", Toast.LENGTH_SHORT).show()
                         startActivity(Intent(this@MainActivity, Homepage::class.java))
                         finish()
                     } else {
-                        Toast.makeText(this@MainActivity, body?.message ?: "Gagal", Toast.LENGTH_SHORT).show()
+                        // Ini muncul kalau password salah (Log 401 di VS Code)
+                        Toast.makeText(
+                            this@MainActivity,
+                            hasil?.message ?: "Gagal",
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
-                } else {
-                    Toast.makeText(this@MainActivity, "Server Error 500: Cek PHP lo!", Toast.LENGTH_SHORT).show()
                 }
             }
 
             override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
-                Toast.makeText(this@MainActivity, "Koneksi Gagal: ${t.message}", Toast.LENGTH_SHORT).show()
+                // Ini muncul kalau IP salah atau Server mati
+                Toast.makeText(this@MainActivity, "Koneksi Gagal: ${t.message}", Toast.LENGTH_SHORT)
+                    .show()
             }
-        }) // <--- Tutup Enqueue
-    } // <--- Tutup processLogin
-} // <--- Tutup Class MainActivity
+        })
+    }
+}

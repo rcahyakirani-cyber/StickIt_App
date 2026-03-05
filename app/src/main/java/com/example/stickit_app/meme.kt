@@ -67,7 +67,7 @@ class meme : AppCompatActivity() {
     private fun passDataToAbout(name: String, price: String, imageRes: Int) {
         val intent = Intent(this, Aboutproduct::class.java)
         intent.putExtra("PRODUCT_NAME", name)
-        intent.putExtra("PRODUCT_PRICE", price)
+        intent.putExtra("PRODUCT_PRICE", "Rp $price")
         intent.putExtra("PRODUCT_IMAGE", imageRes)
         startActivity(intent)
     }

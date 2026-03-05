@@ -308,7 +308,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="7000"
+                            android:text="Rp 7.000"
                             android:textColor="#AD1457"
                             android:textSize="16sp"
                             android:textStyle="bold"
@@ -365,7 +365,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="7000"
+                            android:text="Rp 7.000"
                             android:textColor="#AD1457"
                             android:textSize="16sp"
                             android:textStyle="bold"
